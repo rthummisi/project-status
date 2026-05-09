@@ -1,0 +1,4 @@
+server.log
+server-error.log
+server.pid
+node_modules/

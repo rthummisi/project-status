@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Status</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar">
+        <div class="brand-card">
+          <p class="eyebrow">Local Control Surface</p>
+          <h1>Project Status</h1>
+          <p class="muted">
+            Live view of every project in your local workspace, including freshness, current version, and the latest visible change.
+          </p>
+        </div>
+
+        <div class="summary-grid" id="summaryGrid"></div>
+
+        <div class="sidebar-note">
+          <p class="eyebrow">Signal</p>
+          <p class="muted">
+            “Updated today” is based on the latest git commit date when available, otherwise the newest file modification in the project folder.
+          </p>
+        </div>
+      </aside>
+
+      <main class="main-stage">
+        <section class="hero-panel">
+          <div>
+            <p class="eyebrow">Warm Ops Dashboard</p>
+            <h2>Projects, with repo intelligence.</h2>
+            <p class="hero-copy">
+              The table refreshes automatically and pulls directly from <code>/Users/raghunathvenkataramanathummisi/Downloads/Projects</code>.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <div class="pulse-dot"></div>
+            <span id="lastUpdated">Loading</span>
+          </div>
+        </section>
+
+        <section class="release-panel">
+          <div class="release-copy">
+            <p class="eyebrow">Major Release</p>
+            <h3 id="releaseTitle">Repo Intelligence</h3>
+            <p class="muted" id="releaseMeta">Loading release notes…</p>
+          </div>
+          <div class="release-columns">
+            <div>
+              <p class="eyebrow">What’s Included</p>
+              <ul id="releaseIncluded" class="release-list"></ul>
+            </div>
+            <div>
+              <p class="eyebrow">Why It Matters</p>
+              <ul id="releaseWhy" class="release-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="table-panel">
+          <div class="table-header">
+            <div>
+              <p class="eyebrow">Registry</p>
+              <h3>All Projects</h3>
+            </div>
+            <div class="table-controls">
+              <input id="searchInput" class="search-input" type="search" placeholder="Filter projects" />
+              <select id="sortInput" class="search-input">
+                <option value="activity">Sort: latest activity</option>
+                <option value="manual-status">Sort: manual status</option>
+                <option value="priority">Sort: priority</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Live Status</th>
+                  <th>Manual Status</th>
+                  <th>Priority</th>
+                  <th>Version</th>
+                  <th>Next Step</th>
+                  <th>What’s New</th>
+                  <th>Last Activity</th>
+                </tr>
+              </thead>
+              <tbody id="projectTableBody">
+                <tr>
+                  <td colspan="8" class="loading-row">Loading project data…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="intelligence-panel">
+          <div class="editor-header">
+            <div>
+              <p class="eyebrow">Intelligence Brief</p>
+              <h3 id="intelligenceTitle">Project update priorities</h3>
+            </div>
+            <div id="intelligenceMeta" class="muted">Select a project.</div>
+          </div>
+          <div id="intelligenceList" class="brief-list"></div>
+        </section>
+
+        <section class="editor-panel">
+          <div class="editor-header">
+            <div>
+              <p class="eyebrow">Meeting Mode</p>
+              <h3>Project Overrides</h3>
+            </div>
+            <div id="saveState" class="muted">Pick a project to edit.</div>
+          </div>
+
+          <form id="metadataForm" class="editor-grid">
+            <label>
+              <span>Project</span>
+              <select id="projectSelect" name="projectName"></select>
+            </label>
+            <label>
+              <span>Manual Status</span>
+              <select id="manualStatusInput" name="manualStatus">
+                <option>Unspecified</option>
+                <option>On track</option>
+                <option>Blocked</option>
+                <option>Waiting</option>
+                <option>Ready to demo</option>
+              </select>
+            </label>
+            <label>
+              <span>Owner</span>
+              <input id="ownerInput" name="owner" type="text" placeholder="Who owns this?" />
+            </label>
+            <label>
+              <span>Priority</span>
+              <select id="priorityInput" name="priority">
+                <option>Low</option>
+                <option selected>Normal</option>
+                <option>High</option>
+                <option>Critical</option>
+              </select>
+            </label>
+            <label class="full-span">
+              <span>Next Step</span>
+              <input id="nextStepInput" name="nextStep" type="text" placeholder="Single next action for the project" />
+            </label>
+            <label class="full-span">
+              <span>Notes</span>
+              <textarea id="noteInput" name="note" rows="4" placeholder="Meeting notes, blockers, or context"></textarea>
+            </label>
+            <div class="full-span editor-actions">
+              <button id="saveButton" class="save-button" type="submit">Save Overrides</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

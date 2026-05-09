@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "Xyntra": {
+      "manualStatus": "Ready to demo",
+      "owner": "Raghunath",
+      "priority": "High",
+      "nextStep": "Show the warm UI control surface",
+      "note": "Use this in the walkthrough.",
+      "updatedAt": "2026-05-03T00:38:19.518Z"
+    }
+  }
+}
